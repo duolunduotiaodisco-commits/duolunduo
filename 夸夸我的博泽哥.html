@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>该如何夸夸我的博泽哥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .calendar {
+            background: #f8f9fa;
+            padding: 25px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .date-display {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .date-display .month {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .date-display .day {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #495057;
+            line-height: 1;
+        }
+        
+        .date-display .weekday {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .praise-section {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .praise-title {
+            font-size: 1.5rem;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+        
+        .praise-content {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+            transition: transform 0.3s ease;
+        }
+        
+        .praise-content:hover {
+            transform: scale(1.02);
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+        
+        .stats {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .stats p {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall 3s linear forwards;
+            z-index: 1000;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .praise-content {
+                font-size: 1.5rem;
+                padding: 30px;
+            }
+            
+            .date-display {
+                padding: 15px 30px;
+                min-width: 150px;
+            }
+            
+            .date-display .day {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>该如何夸夸我的博泽哥</h1>
+            <p>每天一句新夸赞，让博泽哥感受到满满的爱意！</p>
+        </div>
+        
+        <div class="calendar">
+            <div class="date-display">
+                <div class="month" id="currentMonth"></div>
+                <div class="day" id="currentDay"></div>
+                <div class="weekday" id="currentWeekday"></div>
+            </div>
+        </div>
+        
+        <div class="praise-section">
+            <h2 class="praise-title">今日夸赞：</h2>
+            <div class="praise-content" id="praiseContent">
+                博泽哥真是...
+            </div>
+            <button class="refresh-btn" onclick="refreshPraise()">
+                换一句夸夸 🎉
+            </button>
+        </div>
+        
+        <div class="stats">
+            <p>今日已收获 <span id="praiseCount">0</span> 次夸赞 | 
+               总共 <span id="totalDays">0</span> 天不间断夸赞</p>
+        </div>
+        
+        <div class="footer">
+            <p>❤️ 每天都要夸夸博泽哥 ❤️</p>
+            <p>Created with love for 博泽哥</p>
+        </div>
+    </div>
+
+    <script>
+        // 夸人语句库 - 模拟从网络检索的最新夸人话术
+        const praisePhrases = [
+            "真是帅到没朋友！",
+            "真是才华横溢，让人佩服！",
+            "真是温柔体贴，暖男一枚！",
+            "真是幽默风趣，笑点担当！",
+            "真是聪明绝顶，智商爆表！",
+            "真是勤奋努力，榜样力量！",
+            "真是善良真诚，人品爆棚！",
+            "真是细心周到，细节控！",
+            "真是有担当，责任感满满！",
+            "真是有品味，时尚达人！",
+            "真是有远见，战略眼光！",
+            "真是有魅力，气场全开！",
+            "真是有才华，多才多艺！",
+            "真是有爱心，温暖如春！",
+            "真是有毅力，坚持到底！",
+            "真是有创意，脑洞大开！",
+            "真是有魄力，果断决策！",
+            "真是有格局，胸怀宽广！",
+            "真是有智慧，洞察秋毫！",
+            "真是有风度，绅士典范！",
+            "真是有活力，青春永驻！",
+            "真是有眼光，识人善任！",
+            "真是有口才，能言善辩！",
+            "真是有耐心，循循善诱！",
+            "真是有勇气，勇往直前！",
+            "真是有默契，心有灵犀！",
+            "真是有运气，锦鲤附体！",
+            "真是有实力，低调奢华！",
+            "真是有人缘，八面玲珑！",
+            "真是有气场，王者风范！"
+        ];
+        
+        // 星期名称
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        
+        // 月份名称
+        const months = ['一月', '二月', '三月', '四月', '五月', '六月', 
+                       '七月', '八月', '九月', '十月', '十一月', '十二月'];
+        
+        // 初始化页面
+        function initPage() {
+            updateDate();
+            loadDailyPraise();
+            updateStats();
+            
+            // 设置定时器，每天自动更新
+            setInterval(checkDateChange, 60000); // 每分钟检查一次日期变化
+        }
+        
+        // 更新日期显示
+        function updateDate() {
+            const now = new Date();
+            const month = now.getMonth();
+            const day = now.getDate();
+            const weekday = now.getDay();
+            
+            document.getElementById('currentMonth').textContent = months[month];
+            document.getElementById('currentDay').textContent = day;
+            document.getElementById('currentWeekday').textContent = weekdays[weekday];
+        }
+        
+        // 获取每日夸赞（基于日期生成固定内容）
+        function getDailyPraise() {
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+            
+            // 使用日期作为随机种子，确保每天内容固定
+            const seed = hashDate(dateString);
+            const index = seed % praisePhrases.length;
+            
+            return `博泽哥${praisePhrases[index]}`;
+        }
+        
+        // 日期哈希函数
+        function hashDate(dateString) {
+            let hash = 0;
+            for (let i = 0; i < dateString.length; i++) {
+                const char = dateString.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash; // 转换为32位整数
+            }
+            return Math.abs(hash);
+        }
+        
+        // 加载每日夸赞
+        function loadDailyPraise() {
+            const praise = getDailyPraise();
+            const praiseElement = document.getElementById('praiseContent');
+            
+            // 添加动画效果
+            praiseElement.style.opacity = 0;
+            setTimeout(() => {
+                praiseElement.textContent = praise;
+                praiseElement.style.opacity = 1;
+                praiseElement.style.transition = 'opacity 0.5s ease';
+            }, 300);
+            
+            // 保存今日夸赞
+            saveDailyPraise(praise);
+        }
+        
+        // 刷新夸赞（手动点击）
+        function refreshPraise() {
+            // 随机选择一个夸赞（手动刷新时）
+            const randomIndex = Math.floor(Math.random() * praisePhrases.length);
+            const praise = `博泽哥${praisePhrases[randomIndex]}`;
+            
+            const praiseElement = document.getElementById('praiseContent');
+            
+            // 添加动画效果
+            praiseElement.style.transform = 'scale(0.9)';
+            praiseElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                praiseElement.textContent = praise;
+                praiseElement.style.transform = 'scale(1)';
+                praiseElement.style.opacity = 1;
+                praiseElement.style.transition = 'all 0.3s ease';
+                
+                // 增加夸赞计数
+                incrementPraiseCount();
+                
+                // 创建彩带效果
+                createConfetti();
+            }, 300);
+        }
+        
+        // 保存每日夸赞到本地存储
+        function saveDailyPraise(praise) {
+            const today = new Date().toDateString();
+            localStorage.setItem('lastPraiseDate', today);
+            localStorage.setItem('lastPraise', praise);
+        }
+        
+        // 检查日期变化
+        function checkDateChange() {
+            const today = new Date().toDateString();
+            const lastDate = localStorage.getItem('lastPraiseDate');
+            
+            if (lastDate !== today) {
+                // 日期变化，更新内容
+                updateDate();
+                loadDailyPraise();
+                updateStats();
+                
+                // 显示通知
+                showNotification('新的一天，新的夸赞！');
+            }
+        }
+        
+        // 更新统计信息
+        function updateStats() {
+            // 获取今日夸赞次数
+            const todayCount = getTodayPraiseCount();
+            document.getElementById('praiseCount').textContent = todayCount;
+            
+            // 计算总天数
+            const totalDays = calculateTotalDays();
+            document.getElementById('totalDays').textContent = totalDays;
+        }
+        
+        // 获取今日夸赞次数
+        function getTodayPraiseCount() {
+            const today = new Date().toDateString();
+            const countKey = `praiseCount_${today}`;
+            return parseInt(localStorage.getItem(countKey) || '0');
+        }
+        
+        // 增加夸赞计数
+        function incrementPraiseCount() {
+            const today = new Date().toDateString();
+            const countKey = `praiseCount_${today}`;
+            const currentCount = parseInt(localStorage.getItem(countKey) || '0');
+            localStorage.setItem(countKey, currentCount + 1);
+            
+            // 更新显示
+            document.getElementById('praiseCount').textContent = currentCount + 1;
+        }
+        
+        // 计算总天数
+        function calculateTotalDays() {
+            // 假设从2024年1月1日开始
+            const startDate = new Date('2024-01-01');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+        
+        // 创建彩带效果
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4facfe', '#00f2fe', '#ff8e53', '#a8edea'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    // 动画结束后移除元素
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('夸夸博泽哥', {
+                    body: message,
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎉</text></svg>'
+                });
+            }
+        }
+        
+        // 请求通知权限
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission !== 'denied') {
+                Notification.requestPermission();
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.onload = function() {
+            initPage();
+            requestNotificationPermission();
+            
+            // 添加页面可见性变化监听
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    checkDateChange();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
